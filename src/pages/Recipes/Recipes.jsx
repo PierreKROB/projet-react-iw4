@@ -34,7 +34,7 @@ export default function Recipes() {
             <div>
                 <Autocomplete url="https://dummyjson.com/recipes/?q=" template={() => import("../../components/Autocomplete/Option/Recipe.jsx")} />
 
-                <Autocomplete url="https://dummyjson.com/users/?q=" template={() => import("../../components/Autocomplete/Option/User.jsx")} />
+                <Autocomplete url="https://dummyjson.com/users?q=" template={() => import("../../components/Autocomplete/Option/User.jsx")} />
             </div>
             <div className="product-list flex flex-wrap p-4 bg-neutral-100 gap-2 h-[calc(100vh-40px)] overflow-y-auto" onScroll={onScroll}>
                 {console.log(recipeList)}
