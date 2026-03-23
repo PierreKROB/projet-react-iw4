@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { useNavigate } from "react-router";
 import RecipesComponent from "../../components/RecipesComponent/RecipesComponent";
 import Autocomplete from "../../components/Autocomplete/Autocomplete";
 
@@ -7,6 +8,15 @@ export default function Recipes() {
     const [recipeList, setRecipeList] = useState([]);
     const [skip, setSkip] = useState(0);
     const [loading, setLoading] = useState(false);
+    const navigate = useNavigate();
+
+    const recetteNav = (recipe) => {
+        navigate(`/recipes/${recipe.id}`);
+    }
+
+    const userNav = (user) => {
+        navigate(`/users/${user.id}`);
+    }
 
     const onScroll = (e) => {
         if (loading) {
@@ -32,7 +42,9 @@ export default function Recipes() {
     return (
         <div>
             <div>
-                <Autocomplete />
+                <Autocomplete url="https://dummyjson.com/recipes/?q=" template={() => import("../../components/Autocomplete/Option/Recipe.jsx")} source="recipes" onSelect={recetteNav} />
+
+                <Autocomplete url="https://dummyjson.com/users?q=" template={() => import("../../components/Autocomplete/Option/User.jsx")} source="users" onSelect={userNav}/>
             </div>
             <div className="product-list flex flex-wrap p-4 bg-neutral-100 gap-2 h-[calc(100vh-40px)] overflow-y-auto" onScroll={onScroll}>
                 {console.log(recipeList)}
