@@ -1,13 +1,16 @@
 import { useEffect, useState } from "react"
-import { useMemo } from "react"
+import { useMemo, Suspense } from "react"
 import { lazy } from "react"
 
-export default function Autocomplete(url, template) {
+export default function Autocomplete({url, template}) {
     console.log("url de la recherche : ", url)
+    console.log(url)
 
     const [search, setSearch] = useState("")
     const [result, setResult] = useState([])
+
     console.log("recherche: ", search)
+
     const fetchResults = (search) => {
         fetch(`${url}${search}`)
             .then(result => result.json())
@@ -34,7 +37,7 @@ export default function Autocomplete(url, template) {
                     <div className="border border-indigo-300 rounded-2xl shadow-md"></div>
                     {result.map(option => {
                         return (
-                            <div className="option p-4 hover:bg-blue-500 cursor-pointer hover:text-white" key={"option-" + option.key} data-key={option.key} onClickCapture={() => handleSelect(option)}>
+                            <div className="option p-4 hover:bg-blue-500 cursor-pointer hover:text-white" onClickCapture={() => handleSelect(option)}>
                                 <Suspense fallback={<div>Chargement</div>}>
                                     <OptionComponent item={option} />
                                 </Suspense>
