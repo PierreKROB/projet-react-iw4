@@ -1,4 +1,5 @@
-import { useEffect, useState, useNavigate } from "react";
+import { useEffect, useState } from "react";
+import { useNavigate } from "react-router";
 import RecipesComponent from "../../components/RecipesComponent/RecipesComponent";
 import Autocomplete from "../../components/Autocomplete/Autocomplete";
 
