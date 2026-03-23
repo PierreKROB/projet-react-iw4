@@ -2,7 +2,7 @@ import { useEffect, useState } from "react"
 import { useMemo, Suspense } from "react"
 import { lazy } from "react"
 
-export default function Autocomplete({url, template}) {
+export default function Autocomplete({url, template, source}) {
     console.log("url de la recherche : ", url)
     console.log(url)
 
@@ -14,7 +14,7 @@ export default function Autocomplete({url, template}) {
     const fetchResults = (search) => {
         fetch(`${url}${search}`)
             .then(result => result.json())
-            .then(data => setResult(data.recipes))
+            .then(data => setResult(data[source]))
     }
 
     const OptionComponent = useMemo(
