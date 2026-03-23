@@ -31,7 +31,7 @@ export default function Autocomplete({url, template, source}) {
 
     return (
         <div className="p-4">
-            <input type="text" className="search-bar w-full border-2 border-gray-500 rounded-2xl px-2 p-1 " placeholder="Recherche" value={search} onChange={(e) => setSearch(e.target.value)} />
+            <input type="text" className="search-bar w-full border-2 border-gray-500 rounded-2xl px-2 p-1 " placeholder={"Recherche " + source} value={search} onChange={(e) => setSearch(e.target.value)} />
             {search.length > 0 &&
                 <div>
                     <div className="border border-indigo-300 rounded-2xl shadow-md"></div>
