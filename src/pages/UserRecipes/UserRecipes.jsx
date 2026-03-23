@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { useParams } from "react-router";
+import { Link, useParams } from "react-router";
 
 export default function UserRecipes() {
     const [user, setUser] = useState({ age: 0 });
@@ -15,18 +15,24 @@ export default function UserRecipes() {
     useEffect(() => {
         fetch(`https://dummyjson.com/recipes/`)
             .then(result => result.json())
-            .then(data => setFilter(data.recipes));
+            .then(data => {
+                const userRecipes = data.recipes.filter(recipe => recipe.userId == id)
+                setFilter(userRecipes)
+            })
     }, [])
+
+
+
     return (
         <div>
             <div className="titre ">
                 Les recettes de {user.firstName} {user.lastName}
             </div>
 
-            {filter.map(recette => (
-                <div>
-                    Recette : {recette.name}
-                </div>
+            {filter.map((recette =>
+                <Link to={`/recipes/${recette.id}`}>
+                    Recette : {recette.name}, {recette.userId}
+                </Link>
             ))}
         </div>
 
