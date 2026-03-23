@@ -3,7 +3,7 @@ import { useParams } from "react-router";
 
 export default function UserRecipes() {
     const [user, setUser] = useState({ age: 0 });
-    const [filter, setFilter] = useState()
+    const [filter, setFilter] = useState([])
     const { id } = useParams();
 
     useEffect(() => {
@@ -15,7 +15,7 @@ export default function UserRecipes() {
     useEffect(() => {
         fetch(`https://dummyjson.com/recipes/`)
             .then(result => result.json())
-            .then(data => setFilter(data));
+            .then(data => setFilter(data.recipes));
     }, [])
     return (
         <div>
