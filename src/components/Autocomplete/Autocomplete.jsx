@@ -37,7 +37,7 @@ export default function Autocomplete({url, template}) {
                     <div className="border border-indigo-300 rounded-2xl shadow-md"></div>
                     {result.map(option => {
                         return (
-                            <div className="option p-4 hover:bg-blue-500 cursor-pointer hover:text-white" onClickCapture={() => handleSelect(option)}>
+                            <div className="option cursor-pointer" onClickCapture={() => handleSelect(option)}>
                                 <Suspense fallback={<div>Chargement</div>}>
                                     <OptionComponent item={option} />
                                 </Suspense>
