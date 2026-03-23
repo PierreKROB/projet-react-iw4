@@ -1,8 +1,8 @@
 import { useEffect, useState } from "react"
-import { useMemo, Suspense, handleSelect } from "react"
+import { useMemo, Suspense } from "react"
 import { lazy } from "react"
 
-export default function Autocomplete({url, template, source}) {
+export default function Autocomplete({url, template, source, onSelect}) {
     console.log("url de la recherche : ", url)
     console.log(url)
 
@@ -37,7 +37,7 @@ export default function Autocomplete({url, template, source}) {
                     <div className="border border-indigo-300 rounded-2xl shadow-md"></div>
                     {result.map(option => {
                         return (
-                            <div className="option cursor-pointer" onClickCapture={() => handleSelect(option)}>
+                            <div className="option cursor-pointer" onClickCapture={() => onSelect(option)}>
                                 <Suspense fallback={<div>Chargement</div>}>
                                     <OptionComponent item={option} />
                                 </Suspense>

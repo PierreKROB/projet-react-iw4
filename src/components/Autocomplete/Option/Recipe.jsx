@@ -1,8 +1,5 @@
-import { Link } from "react-router"
-
 export default function Recipe({ item }) {
     return (
-        <Link to={`/recipes/${item.id}`} >
             <div key={item.id} className="result-bar border-b border-indigo-50 p-2 hover:bg-indigo-200 hover:rounded-2xl">
                 <div>{item.name} </div>
                 <div>
@@ -14,6 +11,5 @@ export default function Recipe({ item }) {
                 </div>
 
             </div>
-        </Link>
     )
 }
