@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { useParams } from "react-router";
 
 export default function UserRecipes() {
-    const [user, setUser] = useState({ age:0 });
+    const [user, setUser] = useState({ age: 0 });
     const [filter, setFilter] = useState()
     const { id } = useParams();
 
@@ -19,7 +19,15 @@ export default function UserRecipes() {
     }, [])
     return (
         <div>
-            Les recettes de {user.firstName} {user.lastName}
+            <div className="titre ">
+                Les recettes de {user.firstName} {user.lastName}
+            </div>
+
+            {filter.map(recette => {
+                <>
+                    Recette : {recette}
+                </>
+            })}
         </div>
 
     )

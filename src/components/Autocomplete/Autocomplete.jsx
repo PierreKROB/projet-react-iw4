@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react"
-import { useMemo, Suspense } from "react"
+import { useMemo, Suspense, handleSelect } from "react"
 import { lazy } from "react"
 
 export default function Autocomplete({url, template, source}) {
