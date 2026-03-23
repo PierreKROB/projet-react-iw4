@@ -11,7 +11,7 @@ export default function Recipes() {
     const navigate = useNavigate();
 
     const recetteNav = (recipe) => {
-        navigate(`/recipe/${recipe.id}`);
+        navigate(`/recipes/${recipe.id}`);
     }
 
     const userNav = (user) => {
