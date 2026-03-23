@@ -23,11 +23,11 @@ export default function UserRecipes() {
                 Les recettes de {user.firstName} {user.lastName}
             </div>
 
-            {filter.map(recette => {
-                <>
-                    Recette : {recette}
-                </>
-            })}
+            {filter.map(recette => (
+                <div>
+                    Recette : {recette.name}
+                </div>
+            ))}
         </div>
 
     )
