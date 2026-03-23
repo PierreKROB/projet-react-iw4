@@ -49,27 +49,5 @@ export default function Autocomplete({url, template, source, onSelect}) {
         </div>
 
 
-
-
-        // <div className="border border-indigo-300 rounded-2xl shadow-md">
-
-        //     {result.map(recipe => (
-        //         <Link to={`/recipes/${recipe.id}`}>
-        //             <div key={recipe.id} className="result-bar border-b border-indigo-50 p-2 hover:bg-indigo-200 hover:rounded-2xl">
-        //                 <div>{recipe.name} </div>
-        //                 <div>
-        //                     <div>Rate: {recipe.rating} Difficulty: {recipe.difficulty} <img
-        //                         src={recipe.image}
-        //                         alt={recipe.name}
-        //                         className="max-h-20 object-contain"
-        //                     /></div>
-        //                 </div>
-
-        //             </div>
-        //         </Link>
-        //     ))}
-        // </div>
-
-
     )
 }
